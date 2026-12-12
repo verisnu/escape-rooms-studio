@@ -7,6 +7,7 @@ https://verisnu.github.io/escape-rooms-studio/
 - **Educação Física · 7.º ano** — Missão: Desbloqueia o Estádio Olímpico.
     https://ai.studio/apps/1b7b63e8-8634-4e10-a1c8-8a8081a6d13d
 - **Matemática · 9.º ano** — Operação Cofre Algébrico & Geométrico.
+    https://ai.studio/apps/b8225f56-bb48-4d8f-b1ea-ff864a873d57
 - **Redes de Comunicação · 2.º ano TGPSI** — Incidente no Servidor Web: Missão Hotfix.
     https://ai.studio/apps/77a70e9a-eb8c-4960-b063-76381fc15ebc
   
