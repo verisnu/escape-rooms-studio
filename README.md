@@ -2,6 +2,8 @@
 
 Apresentação interativa em Português Europeu com três cadernos pedagógicos:
 
+https://verisnu.github.io/escape-rooms-studio/
+
 - **Educação Física · 7.º ano** — Missão: Desbloqueia o Estádio Olímpico.
 - **Matemática · 9.º ano** — Operação Cofre Algébrico & Geométrico.
 - **Redes de Comunicação · 2.º ano TGPSI** — Incidente no Servidor Web: Missão Hotfix.
