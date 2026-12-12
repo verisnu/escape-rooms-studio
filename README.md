@@ -7,6 +7,8 @@ https://verisnu.github.io/escape-rooms-studio/
 - **Educação Física · 7.º ano** — Missão: Desbloqueia o Estádio Olímpico.
 - **Matemática · 9.º ano** — Operação Cofre Algébrico & Geométrico.
 - **Redes de Comunicação · 2.º ano TGPSI** — Incidente no Servidor Web: Missão Hotfix.
+    https://ai.studio/apps/77a70e9a-eb8c-4960-b063-76381fc15ebc
+  
 
 Cada caderno reúne enquadramento curricular e pitch, narrativa, papéis e regras, três enigmas com pistas graduadas, cronogramas de 45/50 e 90 minutos, materiais e fichas de equipa, grelha de observação formativa, estratégias DUA e orientações RGPD. A apresentação inclui navegação por slides, temporizador, modo de apresentação, impressão e atalhos de teclado.
 
