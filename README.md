@@ -12,6 +12,7 @@ https://verisnu.github.io/escape-rooms-studio/
     https://ai.studio/apps/77a70e9a-eb8c-4960-b063-76381fc15ebc
 
 
+
 KIT START ESCAPE ROOMS FILES: https://drive.google.com/drive/folders/1FFr8yga77xTGSjpNYkmX2eg9DHQHXYt6?usp=sharing
 
 Cada caderno reúne enquadramento curricular e pitch, narrativa, papéis e regras, três enigmas com pistas graduadas, cronogramas de 45/50 e 90 minutos, materiais e fichas de equipa, grelha de observação formativa, estratégias DUA e orientações RGPD. A apresentação inclui navegação por slides, temporizador, modo de apresentação, impressão e atalhos de teclado.
