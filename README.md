@@ -1,2 +1,15 @@
-# escape-rooms-studio
-Apresentação interativa e kits pedagógicos de Escape Rooms para EF, Matemática e Redes de Comunicação.
+# Escape Rooms Studio
+
+Apresentação interativa em Português Europeu com três cadernos pedagógicos:
+
+- **Educação Física · 7.º ano** — Missão: Desbloqueia o Estádio Olímpico.
+- **Matemática · 9.º ano** — Operação Cofre Algébrico & Geométrico.
+- **Redes de Comunicação · 2.º ano TGPSI** — Incidente no Servidor Web: Missão Hotfix.
+
+Cada caderno reúne enquadramento curricular e pitch, narrativa, papéis e regras, três enigmas com pistas graduadas, cronogramas de 45/50 e 90 minutos, materiais e fichas de equipa, grelha de observação formativa, estratégias DUA e orientações RGPD. A apresentação inclui navegação por slides, temporizador, modo de apresentação, impressão e atalhos de teclado.
+
+## Utilização
+
+Abra `index.html` num navegador. Não é necessário instalar dependências nem executar um servidor local. A publicação pública é feita pelo GitHub Pages através do workflow em `.github/workflows/pages.yml`.
+
+Os materiais não devem incluir dados pessoais ou identificáveis de alunos em ferramentas de IA.

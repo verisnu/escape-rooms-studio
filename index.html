@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentação interativa e kits de execução para três Escape Rooms pedagógicos: Educação Física, Matemática e Redes de Comunicação.">
+  <meta name="theme-color" content="#111827">
+  <title>Escape Rooms Studio — Apresentação pedagógica</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f6fb;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit;cursor:pointer}header,.toolbar,.card,footer{background:#fff;border:1px solid #dfe5ef}
+    header{position:sticky;top:0;z-index:5;border-width:0 0 1px;background:#ffffffed;backdrop-filter:blur(12px)}
+    .head,.wrap,footer>div{max-width:1120px;margin:auto;padding:14px 22px}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#6366f1);color:white;font-weight:800}
+    h1,h2,h3,p{margin-top:0}.brand h1{font-size:16px;margin:0}.brand p{margin:3px 0 0;color:#64748b;font-size:12px}
+    .tabs,.actions,.timer,.navigation{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tabs{padding:4px;background:#eef2f8;border:1px solid #dfe5ef;border-radius:13px}
+    button{border:1px solid #d8deea;border-radius:10px;padding:8px 11px;background:white;color:#334155;font-size:13px;font-weight:650}
+    button:hover{filter:brightness(.97)}button:disabled{opacity:.42;cursor:not-allowed}.tab.active,.primary{background:var(--accent);border-color:var(--accent);color:white}
+    .wrap{padding-top:20px;padding-bottom:24px}.toolbar{border-radius:18px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .identity{display:flex;gap:11px;align-items:center}.badge{background:var(--soft);color:var(--accent);padding:6px 9px;border-radius:9px;font-size:12px;font-weight:750}
+    .identity h2{font-size:16px;margin:0}.identity p{font-size:12px;color:#64748b;margin:4px 0 0}
+    .timer{padding:5px 8px;border:1px solid #e1e6ef;background:#f2f5f9;border-radius:11px;font-size:12px}.clock{font:700 15px ui-monospace,monospace}
+    .stage{margin-top:16px;padding:clamp(20px,4vw,36px);border-radius:24px;min-height:390px;box-shadow:0 4px 18px #1720330b;animation:enter .2s ease-out}
+    @keyframes enter{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+    .title{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;margin:8px 0 0}.rule{height:1px;background:#e4e9f1;margin:18px 0}
+    .callout{background:var(--soft);border:1px solid var(--tint);border-radius:17px;padding:17px;margin:18px 0}
+    .callout strong{display:block;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}.callout p{font-size:16px;font-weight:650;line-height:1.55;margin:0}
+    .grid{display:grid;gap:13px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .item{border:1px solid #e1e6ef;background:#f8fafc;border-radius:16px;padding:15px;line-height:1.55;font-size:13px}
+    .item h3{font-size:14px;margin:5px 0 7px}.item p{margin:0;color:#475569}.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:white;font-size:12px;font-weight:800}
+    .section-label{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.09em;margin:0 0 9px}.stack{display:grid;gap:9px}
+    .role{font-weight:750;color:#172033!important;margin-bottom:3px!important}.list{margin:0;padding-left:19px;color:#475569;font-size:13px;line-height:1.65}.list li+li{margin-top:5px}
+    .hint{width:100%;text-align:left;margin-top:8px}.hint-text{font-size:12px;background:#fff8e6;border:1px solid #f3d795;color:#69490c;border-radius:11px;padding:10px;margin:7px 0 0;line-height:1.5}
+    .film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:13px}.film button{text-align:left;padding:11px}.film button.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--tint)}.film small{display:block;color:#64748b;font-size:10px}.film strong{font-size:12px}
+    footer{border-width:1px 0 0;background:#ffffffc9;color:#64748b;font-size:11px}footer>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .focus header,.focus footer,.focus .film{display:none}.focus .wrap{max-width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+    @media(max-width:760px){.three{grid-template-columns:1fr}.two{grid-template-columns:1fr}.film{grid-template-columns:repeat(2,minmax(0,1fr))}.film button:last-child{grid-column:span 2}.toolbar{align-items:flex-start}.head{align-items:flex-start}}
+    @media print{body{background:#fff}.no-print,header,footer,.film{display:none!important}.wrap{max-width:none;padding:0}.stage{box-shadow:none;border:1px solid #cbd5e1;min-height:0}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head">
+      <div class="brand"><div class="logo">ER</div><div><h1>Escape Rooms Studio</h1><p>Apresentação de slides e kit completo de execução por caderno</p></div></div>
+      <nav class="tabs" aria-label="Selecionar caderno">
+        <button class="tab" data-book="ef">🏃 EF · 7.º</button><button class="tab" data-book="mat">📐 Mat · 9.º</button><button class="tab" data-book="rc">💻 RC · 2.º TGPSI</button>
+      </nav>
+      <div class="actions no-print"><button id="focus">🖥️ Slide do Studio</button><button id="print" class="primary">🖨️ Imprimir</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="toolbar no-print">
+      <div class="identity"><span class="badge" id="badge"></span><div><h2 id="book-title"></h2><p id="subtitle"></p></div></div>
+      <div class="actions">
+        <div class="timer"><b>Pitch:</b><span class="clock" id="clock">03:00</span><button class="primary" id="timer-toggle">Iniciar</button><button id="timer-reset">Repor</button></div>
+        <div class="navigation"><button id="prev" aria-label="Slide anterior">← Anterior</button><span class="badge" id="counter"></span><button id="next" aria-label="Próximo slide">Próximo →</button></div>
+      </div>
+    </section>
+    <section class="stage card" id="stage" aria-live="polite"></section>
+    <nav class="film no-print" id="film" aria-label="Selecionar slide"></nav>
+  </main>
+  <footer><div><span>Setas ← / → para navegar · Português Europeu · Sem dados pessoais de alunos</span><span id="status"></span></div></footer>
+  <div id="toast" role="status" style="position:fixed;right:18px;bottom:18px;padding:11px 15px;background:#111827;color:white;border-radius:12px;display:none;font-size:13px"></div>
+  <script>
+    const books={
+      ef:{
+        label:"EF · 7.º Ano",discipline:"Educação Física · 7.º Ano",mission:"Missão: Desbloqueia o Estádio Olímpico",color:"#059669",soft:"#ecfdf5",tint:"#a7f3d0",
+        subtitle:"Narrativa, 3 enigmas e pistas graduadas, cronogramas de 45 e 90 min, kit de execução, DUA e RGPD.",
+        focus:"Retenção de conceitos fisiológicos, regulamentares e de segurança integrados com cooperação e segurança motora.",
+        headline:"Transformar saberes reguladores, fisiológicos e culturais em decisões rápidas, seguras e cooperativas.",
+        points:["Combate a perda de retenção teórica fora da prática motora e reduz a dispersão nas transições organizativas.","Articula Aprendizagens Essenciais do 7.º ano: JDC e arbitragem (nível Introdução), aptidão aeróbia/muscular FITescola, FC/FR/recuperação, valores olímpicos/paralímpicos, higiene e segurança; PASEO (A, C, D, E, F, G, I).","Promove cooperação real com papéis rotativos e utilização consciente de pistas graduadas."],
+        story:"O cronómetro central do Complexo Olímpico bloqueou momentos antes da prova final. Para reativá-lo, cada equipa supera 3 estações e decifra um código de 3 dígitos.",
+        roles:[["Leitor / Facilitador de Leitura","Lê o enunciado e os registos em voz alta, garantindo que todos compreendem os dados e a pergunta."],["Analista de Dados / Regras","Cruza evidências do lance, valores de FC/FR ou critérios de segurança e ética desportiva."],["Porta-Voz / Regista","Sintetiza a justificação, regista o dígito e as pistas usadas e apresenta a solução."]],
+        rules:["Rodar os papéis entre estações para que todos leiam, analisem, registem e apresentem.","Respeitar as regras de segurança motora no pavilhão/sala e a ética desportiva.","Pedir primeiro a Pista 1 (Orientação) e só depois a Pista 2 (Desbloqueio), registando a ajuda usada."],
+        puzzles:[["Enigma 1 · 1.º Dígito","Arbitragem e Jogo (JDC — Nível Introdução)","Analisar um lance de infração/falta num Jogo Desportivo Coletivo e selecionar a decisão de arbitragem/regra correta para obter o 1.º dígito.","Observa quem tinha a posse de bola e que contacto ou infração ocorreu.","Distingue falta ofensiva de defensiva e associa-a ao código ou número correspondente."],["Enigma 2 · 2.º Dígito","Fisiologia do Esforço e Recuperação","Interpretar registos de Frequência Cardíaca e Respiratória antes, durante e após 3 minutos de esforço (ex.: pico de 162 bpm e descida para 118 bpm após 1 min) para obter o 2.º dígito.","Compara a descida da FC no primeiro minuto de recuperação.","Uma recuperação mais rápida traduz maior eficiência cardiorrespiratória e cardiovascular."],["Enigma 3 · 3.º Dígito","Cultura Olímpica, Valores e Segurança","Avaliar afirmações sobre Jogos Olímpicos/Paralímpicos, vida saudável, higiene, segurança e prevenção de lesões; o número de afirmações corretas dá o 3.º dígito.","Separa ética e inclusão das afirmações sobre segurança e saúde.","Revalida cada afirmação face às normas de segurança e valores desportivos antes de somar."]],
+        short:["Cronograma 45 min",[["0–10 min","Briefing narrativo, equipas, papéis rotativos e regras de segurança."],["10–35 min","Rotação e resolução dos 3 enigmas; registo das pistas utilizadas."],["35–45 min","Validação do código de 3 dígitos, desbloqueio e debriefing coletivo."]]],
+        long:["Cronograma 90 min",[["0–10 min","Enquadramento narrativo, papéis iniciais e normas de segurança."],["10–65 min (50–55 min úteis)","Estações alargadas com micro-testes de FC/FR ou arbitragem e resolução dos enigmas."],["65–90 min (15–20 min úteis)","Reflexão sobre esforço, ética e segurança; auto e heteroavaliação."]]],
+        materials:["Cartão de equipa com rotação de papéis e regras de segurança/ética.","3 cartões de estação: arbitragem JDC, registo FC/FR de 3 min, cultura olímpica e segurança.","Envelopes/abas para Pista 1 (Orientação) e Pista 2 (Desbloqueio) em cada estação.","Cronómetro/relógio e espaço delimitado, sem obstáculos, para micro-testes práticos."],
+        sheet:["Identificação da equipa sem nomes/dados pessoais e rotação de papéis.","Por enigma: dígito, pistas (nenhuma/P1/P2) e justificação breve.","Código final (___ · ___ · ___) e síntese sobre segurança e cooperação."],
+        rubric:[["[I] Inicial","Requer apoio constante para interpretar lance, registo FC/FR ou regras; usa várias pistas sem justificação autónoma."],["[D] Em Desenvolvimento","Identifica dados principais e aplica regras/indicadores com apoio pontual; coopera e justifica parcialmente."],["[C] Consolidado","Analisa autonomamente, justifica com rigor técnico/regulamentar e fisiológico, respeita segurança e promove cooperação."]],
+        dua:["Formato multimodal: textos curtos, ícones, esquemas/gráficos e leitura oral ou apoio áudio.","Equipas heterogéneas, papéis rotativos e adaptação motora para limitações temporárias ou permanentes.","Mediação com perguntas abertas (ex.: «Que indicador mostra a recuperação?»), sem dar a resposta."],
+        privacy:["Nunca inserir nomes, números de processo, fotografias ou dados identificáveis de alunos em IA.","Professor valida previamente materiais científica e pedagogicamente e assegura transparência no uso digital.","Alinhamento com AE do 7.º ano e PASEO (A, C, D, E, F, G, I)."]
+      },
+      mat:{
+        label:"Mat · 9.º Ano",discipline:"Matemática · 9.º Ano",mission:"Operação Cofre Algébrico & Geométrico",color:"#2563eb",soft:"#eff6ff",tint:"#bfdbfe",
+        subtitle:"Narrativa, 3 missões e pistas graduadas, cronogramas de 45/50 e 90 min, kit de execução, DUA e RGPD.",
+        focus:"Tradução de problemas reais para linguagem algébrica/geométrica e validação crítica da plausibilidade.",
+        headline:"Desbloquear o raciocínio matemático ligando modelação, geometria e dados à verificação crítica da realidade.",
+        points:["Ultrapassa o bloqueio na leitura de enunciados contextualizados e evita resultados matemáticos absurdos no contexto.","Articula AE do 9.º ano: álgebra/funções y=ax² (a≠0) ou proporcionalidade inversa; geometria, trigonometria e sólidos incluindo esfera; dados e regra de Laplace; PASEO (A, B, C, D, E, F).","Critérios específicos: Competências Matemáticas (60%), Participação (20%) e Atitudes e Valores (20%)."],
+        story:"O acesso ao laboratório de inovação está protegido por um sistema digital de 3 chaves. Em pares ou trios, as equipas resolvem 3 missões para conquistar as chaves.",
+        roles:[["Leitor & Modelador","Lê o problema, identifica grandezas e condições e traduz o contexto em expressão, figura ou tabela."],["Executor & Calculista","Usa calculadora e folha quadriculada, testa estratégias e aplica arredondamentos/regras."],["Validador de Plausibilidade","Verifica se o resultado faz sentido físico, geométrico ou probabilístico e regista raciocínio e pistas."]],
+        rules:["Trabalhar em par/trio com partilha efetiva e discussão antes de avançar.","Utilizar calculadora, folhas quadriculadas e cartões de apoio.","Validar a plausibilidade do resultado no contexto antes de registar cada chave."],
+        puzzles:[["Enigma 1 · 1.ª Chave","Álgebra e Funções (1.º/2.º grau, y=ax², proporcionalidade inversa)","Modelar uma situação por equação de 1.º/2.º grau, inequação ou função; determinar e validar a solução plausível para a 1.ª chave.","Define a incógnita e escreve a expressão ou relação funcional que traduz o enunciado.","Resolve e descarta valores incompatíveis com a grandeza física ou geométrica."],["Enigma 2 · 2.ª Chave","Geometria, Trigonometria e Medida (sólidos e esfera)","Determinar altura, distância, área ou volume (incluindo esfera) com trigonometria no triângulo retângulo ou fórmulas geométricas; arredondar para obter a chave.","Faz um esboço e identifica dados: catetos, hipotenusa, raio ou altura.","Escolhe razão trigonométrica/fórmula e aplica o arredondamento pedido."],["Enigma 3 · 3.ª Chave","Organização e Tratamento de Dados / Probabilidades (Laplace)","Analisar dados/estatísticas ou calcular probabilidade pela regra de Laplace a partir de tabela/experiência para obter a chave.","Determina os casos possíveis ou o universo de referência.","Identifica casos favoráveis e calcula a probabilidade ou indicador estatístico."]],
+        short:["Cronograma 45/50 min",[["0–8 min","Enquadramento narrativo, pares/trios e regras de utilização dos apoios."],["8–37 min","Resolver as 3 missões, pedir pistas gradualmente e verificar plausibilidade."],["37–50 min","Desbloquear as chaves e comparar estratégias das equipas."]]],
+        long:["Cronograma 90 min",[["0–10 min","Enquadramento, organização das equipas e revisão das regras de validação."],["10–65 min","Resolver as 3 missões e redigir a justificação escrita de cada chave."],["65–90 min","Síntese coletiva, validação da plausibilidade e autoavaliação."]]],
+        materials:["Cartões das missões: Álgebra/Funções, Geometria/Trigonometria/Sólidos, Dados/Probabilidades.","Cartão visual de fórmulas: trigonometria, áreas/volumes (incluindo esfera), Laplace e estatística.","Folhas quadriculadas, calculadoras e pistas graduadas P1/P2.","Folha de registo do raciocínio, arredondamentos e plausibilidade."],
+        sheet:["Identificação do par/trio sem dados pessoais e registo das 3 chaves.","Por missão: estratégia/fórmula, valor, arredondamento e justificação da plausibilidade.","Pistas consultadas (P1/P2) e comparação de estratégias alternativas."],
+        rubric:[["[I] Inicial","Dificuldade em traduzir o enunciado ou validar plausibilidade; depende de pistas diretas."],["[D] Em Desenvolvimento","Formula modelos/aplica fórmulas com apoio pontual e reconhece plausibilidade quando questionado."],["[C] Consolidado","Modela autonomamente, aplica procedimentos corretos, justifica plausibilidade e discute estratégias."]],
+        dua:["Frases curtas, dados essenciais destacados e aceitação de representações algébricas, gráficas ou numéricas.","Cartões visuais, calculadora e papel quadriculado reduzem barreiras de memória ou execução.","Perguntas metacognitivas (ex.: «Como justificas que esse valor é plausível?»)."],
+        privacy:["Não introduzir nomes, classificações, fichas ou dados identificáveis de alunos em IA.","Professor revê enunciados, cálculos, arredondamentos e chaves.","Alinhamento: AE 9.º ano, PASEO (A, B, C, D, E, F) e critérios (60% competências, 20% participação, 20% atitudes/valores)."]
+      },
+      rc:{
+        label:"RC · 2.º TGPSI",discipline:"Redes de Comunicação · 2.º Ano TGPSI",mission:"Incidente no Servidor Web: Missão Hotfix",color:"#7c3aed",soft:"#f5f3ff",tint:"#ddd6fe",
+        subtitle:"Narrativa, 3 hotfixes e pistas graduadas, cronogramas de 45/50 e 90 min, kit de execução, DUA e RGPD.",
+        focus:"Diagnóstico sistemático de falhas reais, distinção client-side/server-side e autonomia técnica.",
+        headline:"Diagnosticar e corrigir incidentes reais num servidor local com método, consola/logs e rigor técnico.",
+        points:["Liga sintaxe ao diagnóstico de bugs reais, distingue execução client-side/server-side e evita cópia acrítica.","Articula Módulos 4 (HTML, formulários, eventos, JS, CSS) e 5 (variáveis/scope, decisões/ciclos, client/server, sessões/cookies, erros) com PASEO (A, B, C, D, E, F, I).","Critérios: 60% componentes técnicas e 40% Valores e Atitudes; dupla com papéis complementares e revisão cruzada."],
+        story:"Após um deploy falhado, o portal interno de reservas entrou em manutenção. Em dupla, os formandos usam ambiente local (VS Code, XAMPP e navegador), resolvem 3 incidentes encadeados e obtêm 3 tokens.",
+        roles:[["Debugger","Inspeciona código, consola/DevTools e logs para identificar e aplicar o hotfix."],["Testador / Documentador","Executa testes funcionais e casos limite, regista a causa-raiz e controla o pedido de pistas."]],
+        rules:["Não copiar código sem compreender e justificar tecnicamente a correção.","Respeitar boas práticas de laboratório, ambiente local (VS Code/XAMPP) e registar pistas usadas.","Usar primeiro Pista 1 (Inspeção/Diagnóstico), depois Pista 2 (Correção Alvo)."],
+        puzzles:[["Enigma 1 · Token 1 (Mód. 4)","Páginas Web Estáticas, Formulários, Eventos, JS e CSS","Formulário cujo submit não bloqueia campos vazios e regra CSS que oculta/sobrepõe o botão; corrigir ambas as falhas desbloqueia o token.","Inspeciona o evento do formulário na consola/código e observa o botão.","Verifica preventDefault() na validação JS e posicionamento/z-index/sobreposição CSS."],["Enigma 2 · Token 2 (Mód. 5)","Variáveis, Scope, Decisões e Ciclos","Erro de scope/tempo de vida ou lógica invertida numa condição/ciclo calcula permissões/estados incorretos; corrigir desbloqueia o token.","Verifica scope e tempo de vida onde a variável é declarada e lida.","Testa valores limite e confirma operadores lógicos/relacionais."],["Enigma 3 · Token 3 (Mód. 5)","Client-side vs. Server-side, Sessões, Cookies e Erros","Falha ao ler sessão/cookie após autenticação simulada e falta tratamento para índices/parâmetros indefinidos; corrigir fluxo desbloqueia o token.","Confirma inicialização/leitura de sessão e cookies e distingue client de server.","Valida e trata chaves/parâmetros inexistentes antes de os usar."]],
+        short:["Cronograma 45/50 min",[["0–8 min","Briefing técnico, duplas (Debugger e Testador/Documentador) e regras."],["8–37 min","Resolver os 3 hotfixes no ambiente local (VS Code/XAMPP/DevTools) e recolher tokens."],["37–50 min","Debriefing sobre diagnóstico e distinção client-side/server-side."]]],
+        long:["Cronograma 90 min",[["0–10 min","Briefing, verificação do ambiente local e definição de papéis."],["10–65 min","Resolver falhas, testar funcionalmente e registar causa-raiz de cada token."],["65–90 min","Revisão cruzada, boas práticas de erros/segurança e registo formativo."]]],
+        materials:["Projeto base local (VS Code/XAMPP) com 3 falhas isoladas dos Módulos 4/5 e starter kit comentado.","Referência rápida de sintaxe: formulários/eventos/CSS, scope/condições/ciclos, sessões/cookies/erros.","Cartões de incidente e pistas P1 (Diagnóstico) e P2 (Correção Alvo).","Ficha técnica da dupla e grelha de revisão cruzada."],
+        sheet:["Identificação da dupla sem dados pessoais/credenciais reais e alternância de papéis.","Por hotfix: token (1, 2, 3), pistas, causa-raiz e testes realizados.","Síntese da revisão cruzada e distinção validada entre client-side/server-side."],
+        rubric:[["[I] Inicial","Dificuldade em ler consola/logs ou distinguir client/server; tenta sem método ou copia."],["[D] Em Desenvolvimento","Identifica a falha com orientação e corrige com referência/pistas, explicando parcialmente a causa."],["[C] Consolidado","Diagnostica sistematicamente, aplica hotfix limpo, valida erros e justifica a causa-raiz."]],
+        dua:["Starter kit comentado, referência de sintaxe e papéis complementares apoiam diferentes ritmos técnicos.","Formador pergunta «O que indica o erro na consola ou no log?» sem dar a linha pronta.","Revisão entre duplas promove explicação entre pares e consolidação."],
+        privacy:["Nunca usar nomes, credenciais reais, endereços, fotografias ou registos identificáveis de alunos em IA/testes.","Validar localmente todo o código gerado por IA antes da aula e assegurar transparência digital.","Alinhamento: Módulos 4/5, PASEO (A, B, C, D, E, F, I), critérios (60% técnicos; 40% Valores e Atitudes)."]
+      }
+    };
+    const slides=["Pitch & Enquadramento","Narrativa & Papéis","3 Enigmas & Pistas","Roteiro, Tempos & Kit","Inclusão, Ética & RGPD"];
+    let bookId="ef",slide=0,seconds=180,running=false,interval=null,focusMode=false;
+    const el=id=>document.getElementById(id);
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const list=items=>`<ul class="list">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    const cards=items=>`<div class="grid three">${items.map((x,i)=>`<article class="item"><span class="num">0${i+1}</span><p style="margin-top:9px">${esc(x)}</p></article>`).join("")}</div>`;
+    const blocks=items=>`<ul class="list">${items.map(([t,d])=>`<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join("")}</ul>`;
+    function renderSlide(b){
+      if(slide===0)return `<div class="eyebrow">Slide 1 · Pitch de apresentação (3 min)</div><h2 class="title">${esc(b.mission)}</h2><div class="rule"></div><div class="callout"><strong>Foco do pitch · ${esc(b.focus)}</strong><p>“${esc(b.headline)}”</p></div>${cards(b.points)}`;
+      if(slide===1)return `<div class="eyebrow">Slide 2 · Narrativa, organização e regras</div><h2 class="title">Cenário da missão e papéis na equipa</h2><div class="callout"><strong>Narrativa introdutória</strong><p>${esc(b.story)}</p></div><div class="grid two"><div><h3 class="section-label">Papéis da equipa / dupla</h3><div class="stack">${b.roles.map(([r,d])=>`<article class="item"><p class="role">${esc(r)}</p><p>${esc(d)}</p></article>`).join("")}</div></div><div><h3 class="section-label">Regras de funcionamento e conduta</h3>${list(b.rules)}</div></div>`;
+      if(slide===2)return `<div class="eyebrow">Slide 3 · Desafios e pistas graduadas</div><h2 class="title">3 enigmas · Pista 1 (Orientação) e Pista 2 (Desbloqueio)</h2><p style="font-size:12px;color:#64748b">Clique em cada pista para revelar durante a apresentação.</p><div class="grid three">${b.puzzles.map((p,i)=>`<article class="item"><span class="badge">${esc(p[0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p><button class="hint" data-hint="${i}-1">💡 Pista 1 · Orientação</button><p class="hint-text" id="hint-${i}-1" hidden>${esc(p[3])}</p><button class="hint" data-hint="${i}-2">🔓 Pista 2 · Desbloqueio</button><p class="hint-text" id="hint-${i}-2" hidden>${esc(p[4])}</p></article>`).join("")}</div>`;
+      if(slide===3)return `<div class="eyebrow">Slide 4 · Kit completo de execução em sala</div><h2 class="title">Cronogramas, materiais, fichas e observação</h2><div class="rule"></div><div class="grid two">${[b.short,b.long].map(s=>`<article class="item"><h3>${esc(s[0])}</h3>${blocks(s[1])}</article>`).join("")}</div><div class="grid two" style="margin-top:13px"><article class="item"><h3>🧰 Starter kit e materiais de apoio</h3>${list(b.materials)}</article><article class="item"><h3>📋 Ficha de registo da equipa / dupla</h3>${list(b.sheet)}</article></div><h3 class="section-label" style="margin-top:18px">📊 Grelha de observação formativa docente</h3><div class="grid three">${b.rubric.map(([l,t])=>`<article class="item"><b style="color:var(--accent)">${esc(l)}</b><p style="margin-top:6px">${esc(t)}</p></article>`).join("")}</div>`;
+      return `<div class="eyebrow">Slide 5 · Diferenciação pedagógica, ética e proteção de dados</div><h2 class="title">DUA (DL 54/2018), mediação formativa e RGPD</h2><div class="rule"></div><div class="grid two"><article class="callout"><strong>♿ DUA e mediação formativa</strong>${list(b.dua)}</article><article class="item"><h3>🔒 RGPD, integridade académica e currículo</h3>${list(b.privacy)}</article></div>`;
+    }
+    function render(){
+      const b=books[bookId];document.documentElement.style.setProperty("--accent",b.color);document.documentElement.style.setProperty("--soft",b.soft);document.documentElement.style.setProperty("--tint",b.tint);
+      el("badge").textContent=b.label;el("book-title").textContent=b.mission;el("subtitle").textContent=b.subtitle;el("counter").textContent=`${slide+1} / 5`;el("prev").disabled=slide===0;el("next").disabled=slide===4;
+      document.querySelectorAll(".tab").forEach(x=>{x.classList.toggle("active",x.dataset.book===bookId);x.setAttribute("aria-pressed",String(x.dataset.book===bookId))});
+      el("stage").innerHTML=renderSlide(b);el("status").textContent=`${b.discipline} · ${slides[slide]}`;
+      el("film").innerHTML=slides.map((s,i)=>`<button class="${i===slide?"active":""}" data-slide="${i}"><small>Slide ${i+1}</small><strong>${esc(s)}</strong></button>`).join("");
+      el("focus").textContent=focusMode?"↩️ Sair do Slide":"🖥️ Slide do Studio";
+      document.querySelectorAll("[data-hint]").forEach(btn=>btn.addEventListener("click",()=>{const p=el(`hint-${btn.dataset.hint}`);p.hidden=!p.hidden;btn.setAttribute("aria-expanded",String(!p.hidden))}));
+      document.querySelectorAll("[data-slide]").forEach(btn=>btn.addEventListener("click",()=>go(Number(btn.dataset.slide))));
+      updateClock();
+    }
+    function go(n){if(n<0||n>4)return;slide=n;render()}
+    function updateClock(){el("clock").textContent=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;el("timer-toggle").textContent=running?"Pausa":"Iniciar";el("clock").style.color=seconds<=20&&seconds>0?"#e11d48":""}
+    function resetTimer(){running=false;clearInterval(interval);interval=null;seconds=180;updateClock()}
+    function toast(text){const node=el("toast");node.textContent=text;node.style.display="block";clearTimeout(toast.timeout);toast.timeout=setTimeout(()=>node.style.display="none",2200)}
+    document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{bookId=btn.dataset.book;slide=0;resetTimer();render();toast(`Caderno ativo: ${books[bookId].label}`)}));
+    el("prev").addEventListener("click",()=>go(slide-1));el("next").addEventListener("click",()=>go(slide+1));
+    el("focus").addEventListener("click",()=>{focusMode=!focusMode;document.body.classList.toggle("focus",focusMode);render();toast(focusMode?"Modo Slide do Studio ativado":"Modo Studio completo restaurado")});
+    el("print").addEventListener("click",()=>window.print());
+    el("timer-toggle").addEventListener("click",()=>{if(running){running=false;clearInterval(interval);interval=null;updateClock();return}if(seconds===0)seconds=180;running=true;updateClock();interval=setInterval(()=>{if(seconds>0){seconds--;updateClock()}else{running=false;clearInterval(interval);interval=null;updateClock();toast("Tempo do pitch concluído.")}},1000)});
+    el("timer-reset").addEventListener("click",()=>{resetTimer();toast("Temporizador reposto para 03:00.")});
+    document.addEventListener("keydown",e=>{if(["INPUT","TEXTAREA"].includes(e.target?.tagName)||e.target?.isContentEditable)return;if(e.key==="ArrowRight"){e.preventDefault();go(slide+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(slide-1)}if(e.key==="Escape"&&focusMode){focusMode=false;document.body.classList.remove("focus");render()}});
+    render();
+  </script>
+</body>
+</html>
